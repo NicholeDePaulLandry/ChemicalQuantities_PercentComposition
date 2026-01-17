@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percent Composition Activity</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cambria', 'Georgia', 'Times New Roman', serif;
+        }
+
+        /* Custom styles for input validation */
+        .valid {
+            border-color: #22c55e !important; 
+            background-color: #f0fdf4 !important; 
+            color: #15803d !important; 
+            font-weight: bold;
+        }
+        .invalid {
+            border-color: #ef4444 !important; 
+            background-color: #fef2f2 !important; 
+            color: #b91c1c !important; 
+        }
+        input:disabled {
+            background-color: #f8fafc;
+            color: #64748b;
+        }
+        input {
+            transition: all 0.2s;
+            font-family: 'Cambria', 'Georgia', serif;
+        }
+
+        /* Railroad Track Grid */
+        .railroad-grid {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            border: 2px solid #1e293b;
+            border-radius: 0.5rem;
+            background-color: white;
+            overflow: hidden;
+            width: fit-content;
+        }
+        .railroad-cell {
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .railroad-cell:nth-child(3n) { border-right: none; }
+        .header-cell { background-color: #f8fafc; font-weight: bold; color: #475569; font-size: 0.825rem; text-transform: uppercase; letter-spacing: 0.025em; }
+        
+        /* Percent Comp Row */
+        .percent-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #f1f5f9;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .fraction-line {
+            width: 100%;
+            height: 2px;
+            background-color: #1e293b;
+        }
+        .fraction-input-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <div class="flex flex-col mb-6 bg-indigo-900 text-white p-6 rounded-xl shadow-lg">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 w-full">
+                <div>
+                    <h1 class="text-3xl font-bold flex items-center gap-2">
+                        <svg class="w-8 h-8 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        Percent Composition
+                    </h1>
+                </div>
+                <div id="score-card" class="hidden bg-white text-indigo-900 px-4 py-2 rounded-lg shadow-md border-2 border-indigo-200">
+                    <span class="block text-xs uppercase font-bold text-slate-500">Grade</span>
+                    <span id="final-score" class="text-2xl font-extrabold">--/--</span>
+                </div>
+            </div>
+            
+            <div class="mt-4 p-4 bg-indigo-800/50 border border-indigo-700 rounded-lg text-sm text-indigo-100 leading-relaxed">
+                <strong>Assignment Instructions:</strong> Calculate the molar mass of the compound. Then, find the percent composition of each element. 
+                Show all <strong>units (g/mol)</strong> and <strong>labels (formulas)</strong>!
+            </div>
+        </div>
+
+        <div id="questions-container" class="flex flex-col gap-12">
+            
+            <!-- Problem 1: Chromium (III) Sulfate -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 problem-block">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Problem: Chromium (III) Sulfate, <span class="text-indigo-600">Cr₂(SO₄)₃</span></h3>
+                
+                <p class="text-sm font-bold text-slate-500 uppercase mb-2">Step 1: Calculate Molar Mass</p>
+                <div class="railroad-grid mb-6">
+                    <div class="railroad-cell header-cell">Element</div>
+                    <div class="railroad-cell header-cell">Atomic Mass &times; Quantity</div>
+                    <div class="railroad-cell header-cell">Subtotal</div>
+
+                    <!-- Cr -->
+                    <div class="railroad-cell font-bold text-indigo-700">Cr</div>
+                    <div class="railroad-cell">
+                        <input data-ans="52.00" class="w-20 p-1 text-center border rounded" placeholder="mass">
+                        <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-xs" placeholder="unit">
+                        <span>&times;</span>
+                        <input data-ans="2" class="w-12 p-1 text-center border rounded" placeholder="qty">
+                        <span class="font-bold">=</span>
+                    </div>
+                    <div class="railroad-cell">
+                        <input data-ans="104.00" class="w-24 p-1 text-center border rounded font-bold">
+                        <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-xs">
+                    </div>
+
+                    <!-- S -->
+                    <div class="railroad-cell font-bold text-indigo-700">S</div>
+                    <div class="railroad-cell">
+                        <input data-ans="32.06" class="w-20 p-1 text-center border rounded">
+                        <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-xs">
+                        <span>&times;</span>
+                        <input data-ans="3" class="w-12 p-1 text-center border rounded">
+                        <span class="font-bold">=</span>
+                    </div>
+                    <div class="railroad-cell">
+                        <input data-ans="96.18" class="w-24 p-1 text-center border rounded font-bold">
+                        <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-xs">
+                    </div>
+
+                    <!-- O -->
+                    <div class="railroad-cell font-bold text-indigo-700">O</div>
+                    <div class="railroad-cell">
+                        <input data-ans="16.00" class="w-20 p-1 text-center border rounded">
+                        <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-xs">
+                        <span>&times;</span>
+                        <input data-ans="12" class="w-12 p-1 text-center border rounded">
+                        <span class="font-bold">=</span>
+                    </div>
+                    <div class="railroad-cell">
+                        <input data-ans="192.00" class="w-24 p-1 text-center border rounded font-bold">
+                        <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-xs">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 mb-8 p-3 bg-slate-50 border-y border-slate-200">
+                    <span class="font-bold text-sm">TOTAL MOLAR MASS:</span>
+                    <input data-ans="392.18" class="w-28 p-2 text-center border rounded font-bold text-indigo-700" placeholder="0.00">
+                    <input data-ans="g/mol" class="w-20 p-2 text-center border rounded" placeholder="unit">
+                    <input data-ans="Cr2(SO4)3" class="formula-input w-32 p-2 text-center border rounded font-medium" placeholder="label">
+                </div>
+
+                <p class="text-sm font-bold text-slate-500 uppercase mb-2">Step 2: Calculate Percent Composition</p>
+                <div class="space-y-6">
+                    <!-- % Cr Row -->
+                    <div class="percent-row">
+                        <span class="font-bold w-12 text-indigo-800">% Cr =</span>
+                        <div class="fraction">
+                            <div class="fraction-input-group">
+                                <input data-ans="104.00" class="w-20 p-1 text-center border rounded text-xs" placeholder="val">
+                                <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="unit">
+                                <input data-ans="Cr" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="label">
+                            </div>
+                            <div class="fraction-line"></div>
+                            <div class="fraction-input-group">
+                                <input data-ans="392.18" class="w-20 p-1 text-center border rounded text-xs" placeholder="val">
+                                <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="unit">
+                                <input data-ans="Cr2(SO4)3" class="formula-input w-20 p-1 text-center border rounded text-[10px]" placeholder="label">
+                            </div>
+                        </div>
+                        <span class="font-bold">&times; 100 =</span>
+                        <div class="flex items-center gap-2">
+                            <input data-ans="26.52" class="w-24 p-2 text-center border rounded font-bold text-emerald-700" placeholder="0.00">
+                            <span class="font-bold text-sm">%</span>
+                            <input data-ans="Cr" class="w-16 p-2 text-center border rounded text-xs font-medium" placeholder="label">
+                        </div>
+                    </div>
+
+                    <!-- % S Row -->
+                    <div class="percent-row">
+                        <span class="font-bold w-12 text-indigo-800">% S =</span>
+                        <div class="fraction">
+                            <div class="fraction-input-group">
+                                <input data-ans="96.18" class="w-20 p-1 text-center border rounded text-xs" placeholder="val">
+                                <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="unit">
+                                <input data-ans="S" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="label">
+                            </div>
+                            <div class="fraction-line"></div>
+                            <div class="fraction-input-group">
+                                <input data-ans="392.18" class="w-20 p-1 text-center border rounded text-xs" placeholder="val">
+                                <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="unit">
+                                <input data-ans="Cr2(SO4)3" class="formula-input w-20 p-1 text-center border rounded text-[10px]" placeholder="label">
+                            </div>
+                        </div>
+                        <span class="font-bold">&times; 100 =</span>
+                        <div class="flex items-center gap-2">
+                            <input data-ans="24.53" class="w-24 p-2 text-center border rounded font-bold text-emerald-700" placeholder="0.00">
+                            <span class="font-bold text-sm">%</span>
+                            <input data-ans="S" class="w-16 p-2 text-center border rounded text-xs font-medium" placeholder="label">
+                        </div>
+                    </div>
+
+                    <!-- % O Row -->
+                    <div class="percent-row">
+                        <span class="font-bold w-12 text-indigo-800">% O =</span>
+                        <div class="fraction">
+                            <div class="fraction-input-group">
+                                <input data-ans="192.00" class="w-20 p-1 text-center border rounded text-xs" placeholder="val">
+                                <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="unit">
+                                <input data-ans="O" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="label">
+                            </div>
+                            <div class="fraction-line"></div>
+                            <div class="fraction-input-group">
+                                <input data-ans="392.18" class="w-20 p-1 text-center border rounded text-xs" placeholder="val">
+                                <input data-ans="g/mol" class="w-16 p-1 text-center border rounded text-[10px]" placeholder="unit">
+                                <input data-ans="Cr2(SO4)3" class="formula-input w-20 p-1 text-center border rounded text-[10px]" placeholder="label">
+                            </div>
+                        </div>
+                        <span class="font-bold">&times; 100 =</span>
+                        <div class="flex items-center gap-2">
+                            <input data-ans="48.96" class="w-24 p-2 text-center border rounded font-bold text-emerald-700" placeholder="0.00">
+                            <span class="font-bold text-sm">%</span>
+                            <input data-ans="O" class="w-16 p-2 text-center border rounded text-xs font-medium" placeholder="label">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 py-8">
+            <button id="grade-btn" onclick="gradeAssignment()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-lg px-8 py-3 rounded-full font-bold shadow-lg transform transition hover:scale-105 flex items-center gap-2">
+                Check Answers & Grade
+            </button>
+            <button onclick="window.location.reload()" class="bg-slate-500 hover:bg-slate-600 text-white text-lg px-8 py-3 rounded-full font-bold shadow-lg transform transition hover:scale-105">
+                Reset Worksheet
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const subscripts = {'0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉'};
+        function toSubscript(str) { return str.replace(/\d/g, d => subscripts[d]); }
+
+        window.onload = function() {
+            attachFormulaListeners();
+        };
+
+        function attachFormulaListeners() {
+            document.querySelectorAll('.formula-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const original = e.target.value;
+                    const sub = toSubscript(original);
+                    if (original !== sub) e.target.value = sub;
+                });
+            });
+        }
+
+        function gradeAssignment() {
+            let score = 0;
+            const inputs = document.querySelectorAll('input[data-ans]');
+            const total = inputs.length;
+
+            inputs.forEach(el => {
+                const userVal = el.value.trim().toLowerCase();
+                const expected = el.getAttribute('data-ans').toLowerCase();
+                let isCorrect = false;
+
+                if (!isNaN(parseFloat(userVal)) && !isNaN(parseFloat(expected))) {
+                    const uNum = parseFloat(userVal);
+                    const eNum = parseFloat(expected);
+                    const diff = Math.abs(uNum - eNum);
+                    isCorrect = diff <= 0.2;
+                } else {
+                    const normalizedUser = userVal.replace(/[₀-₉]/g, d => Object.keys(subscripts).find(key => subscripts[key] === d));
+                    const normalizedExpected = expected.replace(/[₀-₉]/g, d => Object.keys(subscripts).find(key => subscripts[key] === d));
+                    isCorrect = (normalizedUser === normalizedExpected);
+                }
+
+                if (isCorrect) {
+                    el.classList.add('valid');
+                    score++;
+                } else {
+                    el.classList.add('invalid');
+                }
+                el.disabled = true;
+            });
+
+            document.getElementById('score-card').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score}/${total}`;
+            document.getElementById('grade-btn').disabled = true;
+            document.getElementById('grade-btn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+    </script>
+</body>
+</html>
